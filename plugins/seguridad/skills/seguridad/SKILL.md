@@ -1,6 +1,6 @@
 ---
 name: seguridad
-description: Use when the user asks to review, audit or harden the security of a codebase or web app (revisar seguridad, auditoría, hoyos, vulnerabilidades, pentest), asks whether one customer or tenant can see another's data, prepares for SOC 2, ISO 27001 or ISO 27701, or wants a security check of pending changes before pushing.
+description: Use when the user asks to review, audit or harden the security of a codebase or web app (revisar seguridad, auditoría, hoyos, vulnerabilidades, pentest), asks whether one customer or tenant can see another's data, wants to simulate or run end-to-end attacks against their own local system and check whether the alarm fires (simulacro de ataque, simular ataques, probar si suenan las alarmas), prepares for SOC 2, ISO 27001 or ISO 27701, or wants a security check of pending changes before pushing.
 ---
 
 # Seguridad
@@ -20,11 +20,13 @@ Lee el argumento que escribió el usuario (`/seguridad:seguridad <modo>` o `/seg
 | `cambios` | Solo lo que cambió: `git diff` contra la rama principal, más los archivos sin commit |
 | `cuentas`, `permisos`, `enlaces`, `secretos`, `entradas`, `login`, `webhooks`, `dependencias`, `configuracion` | Solo ese tema (recetas en [referencias/ataques.md](referencias/ataques.md)) |
 | `auditoria` | Revisión completa más el reporte de controles de [referencias/controles.md](referencias/controles.md) |
+| `simulacro` | Actúa como atacante de principio a fin y revisa dos cosas por escenario: si la puerta aguantó y si **sonó la alarma** (quedó anotado, y si hay correos, si llegó). Guion en [referencias/simulacro.md](referencias/simulacro.md) |
 
 ## Reglas de seguridad (no negociables)
 
-1. **Solo local.** Las peticiones de ataque van únicamente a `localhost`, `127.0.0.1` o un contenedor local que tú levantaste.
-   Si la configuración apunta a una URL remota (staging, producción, una API externa), no la toques: reporta el hallazgo como "Sin comprobar".
+1. **Solo local, y solo sistemas del usuario.** Las peticiones de ataque van únicamente a `localhost`, `127.0.0.1` o un contenedor local que tú levantaste,
+   de un sistema que es del usuario o que alguien le autorizó **por escrito**. Si la configuración apunta a una URL remota (staging, producción, una API externa)
+   o a un sistema de un tercero, no la toques: reporta el hallazgo como "Sin comprobar". Atacar un sistema ajeno sin permiso es delito, aunque sea "de prueba".
 2. **No cambias el código del usuario sin su permiso.** Tú agregas pruebas; los arreglos los propones.
    Solo los aplicas cuando el usuario lo pide, y uno por uno.
 3. **Solo apagas lo que tú prendiste.** Levanta la app como proceso hijo, en un puerto libre, y guarda su PID.
@@ -89,6 +91,21 @@ Escribe para alguien que programa pero no es experto en seguridad: frases cortas
 el riesgo en términos de clientes y dinero. El detalle técnico va en la prueba, no en el texto.
 
 En modo `auditoria`, agrega al final el reporte de controles de [referencias/controles.md](referencias/controles.md).
+
+En modo `simulacro`, usa el reporte y el guion de [referencias/simulacro.md](referencias/simulacro.md): cada escenario dice si **la puerta aguantó** y si **sonó la alarma**.
+
+## Modo simulacro
+
+Un simulacro no busca hoyos nuevos: representa ataques completos, como los haría una persona real, contra la app local del usuario,
+y por cada uno revisa **dos cosas**:
+
+1. **¿La puerta aguantó?** El ataque entró (comprobado) o la app se defendió (seguro).
+2. **¿Sonó la alarma?** El intento quedó anotado donde el sistema registra lo que importa (una tabla de eventos, una bitácora, un log),
+   y, si el sistema manda avisos por correo o chat, si el aviso salió. **Una defensa que no avisa es media defensa:** si entran y nadie se entera, el daño crece en silencio.
+
+El guion completo —qué escenarios representar, cómo encadenarlos y cómo revisar la alarma sin romper nada— está en
+[referencias/simulacro.md](referencias/simulacro.md). Aplican **todas** las reglas no negociables de arriba: solo local, solo sistemas del usuario, nada destructivo,
+regresa los datos como estaban y detén solo tu PID.
 
 ## Excepciones aceptadas
 

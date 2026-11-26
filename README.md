@@ -194,8 +194,9 @@ Copia la carpeta de la skill (por ejemplo `plugins/seguridad/skills/seguridad`) 
 | `/seguridad:seguridad cambios` | Revisa solo lo que modificaste, antes de subirlo |
 | `/seguridad:seguridad cuentas` | Revisa un solo tema (`cuentas`, `permisos`, `webhooks`, `secretos`…) |
 | `/seguridad:seguridad auditoria` | Reporte de controles técnicos para SOC 2 / ISO 27001 / ISO 27701 |
+| `/seguridad:seguridad simulacro` | Simula ataques completos contra tu app local y revisa, por cada uno, si la puerta aguantó **y si sonó la alarma** |
 
-También puedes pedirlo con tus palabras: *"revisa si un cliente puede ver datos de otro"*.
+También puedes pedirlo con tus palabras: *"revisa si un cliente puede ver datos de otro"* o *"simula un ataque y dime si suena la alarma"*.
 
 ### Así se ve un hallazgo
 
